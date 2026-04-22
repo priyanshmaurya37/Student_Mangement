@@ -1,0 +1,426 @@
+﻿@model StudentMangement.Models.allstudents
+@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+    ViewBag.Title = "Admission Data";
+    Layout = "_Admin";
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PM College | Professional Dashboard</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+
+    <style>
+        :root {
+            --pm-dark: #0f172a; /* Deep Dark Blue */
+            --pm-blue: #3b82f6; /* Vibrant Blue */
+            --pm-bg: #f8fafc; /* Soft White/Grey BG */
+            --glass-white: rgba(255, 255, 255, 0.95);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--pm-bg);
+            color: #1e293b;
+            margin: 0;
+        }
+
+        /* Sidebar Styling */
+        .sidebar {
+            width: 260px;
+            background: var(--pm-dark);
+            height: 100vh;
+            position: fixed;
+            left: 0;
+            top: 0;
+            padding-top: 20px;
+            z-index: 1000;
+            box-shadow: 4px 0 15px rgba(0,0,0,0.1);
+        }
+
+        .sidebar-brand {
+            padding: 20px;
+            text-align: center;
+            color: white;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            margin-bottom: 20px;
+        }
+
+        .nav-link {
+            color: #94a3b8 !important;
+            padding: 14px 25px !important;
+            margin: 4px 15px;
+            border-radius: 12px;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            font-weight: 500;
+        }
+
+            .nav-link:hover, .nav-link.active {
+                background: var(--pm-blue);
+                color: white !important;
+                transform: translateX(5px);
+                box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+            }
+
+            .nav-link i {
+                width: 30px;
+                font-size: 1.1rem;
+            }
+
+
+
+        /* Premium Form Card */
+        .pm-card {
+            background: white;
+            border-radius: 24px;
+            border: 1px solid rgba(226, 232, 240, 0.8);
+            padding: 35px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.02);
+            margin-bottom: 30px;
+        }
+
+        /* Section Headings */
+        .text-primary {
+            color: var(--pm-blue) !important;
+            letter-spacing: 0.5px;
+        }
+
+        .border-bottom {
+            border-bottom: 2px solid #f1f5f9 !important;
+        }
+
+        /* Form Inputs */
+        .form-label {
+            font-weight: 600;
+            font-size: 0.85rem;
+            color: #475569;
+            margin-bottom: 8px;
+        }
+
+        .form-control, .form-select {
+            border-radius: 12px;
+            padding: 12px 18px;
+            border: 1px solid #e2e8f0;
+            background-color: #fcfcfc;
+            transition: var(--transition);
+        }
+
+            .form-control:focus, .form-select:focus {
+                border-color: var(--pm-blue);
+                background-color: #fff;
+                box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1);
+                outline: none;
+            }
+
+        /* Submit Button */
+        .btn-submit {
+            background: var(--pm-blue);
+            background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+            color: white;
+            border: none;
+            padding: 14px 35px;
+            border-radius: 12px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            transition: var(--transition);
+        }
+
+            .btn-submit:hover {
+                transform: translateY(-3px);
+                box-shadow: 0 10px 20px rgba(37, 99, 235, 0.3);
+            }
+
+        .btn-light {
+            background: #f1f5f9;
+            border: none;
+            padding: 14px 35px;
+            border-radius: 12px;
+            font-weight: 600;
+            color: #64748b;
+        }
+
+        /* Animations */
+        .delay-1 {
+            animation-delay: 0.2s;
+        }
+
+        /* Responsive Adjustments */
+        @@media (max-width: 992px) {
+            .sidebar {
+                width: 80px;
+            }
+
+                .sidebar span, .sidebar small, .sidebar h5 {
+                    display: none;
+                }
+
+            .nav-link {
+                padding: 15px !important;
+                justify-content: center;
+            }
+
+                .nav-link i {
+                    margin: 0;
+                    width: auto;
+                }
+
+            .main-container {
+                margin-left: 80px;
+                padding: 20px;
+            }
+        }
+
+        @@media (max-width: 576px) {
+            .sidebar {
+                display: none; /* Mobile par sidebar hide kar sakte hain ya menu button de sakte hain */
+            }
+
+            .main-container {
+                margin-left: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+
+    <div>
+
+        <div class="mb-4 animate__animated animate__fadeInDown">
+            <h2 class="fw-bold">Student Admission</h2>
+            <p class="text-muted">Create new student record for PM College</p>
+        </div>
+
+        <div class="pm-card animate__animated animate__fadeInUp delay-1">
+            <form asp-action="NewAdmission" method="post">
+
+                <div class="row g-4 mb-5">
+                    <div class="col-12 border-bottom pb-2 mb-2">
+                        <h6 class="fw-bold text-primary"><i class="fas fa-user me-2"></i> PERSONAL INFORMATION</h6>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label class="form-label">Student Name</label>
+                        <input type="text" class="form-control" placeholder="Enter Full Name" required asp-for="name">
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">Email ID</label>
+                        <input type="email" class="form-control" placeholder="example@mail.com" asp-for="email">
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">Mobile Number</label>
+                        <input type="text" class="form-control" placeholder="+91 00000 00000" required asp-for="mobile">
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">Father's Name</label>
+                        <input type="text" class="form-control" placeholder="Father's Name" required asp-for="fathername">
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">Gender</label>
+                        <select class="form-select" asp-for="gender">
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">City</label>
+                        <input type="text" class="form-control" placeholder="Enter City" asp-for="city">
+                    </div>
+                </div>
+
+                <div class="row g-4 mb-5">
+                    <div class="col-12 border-bottom pb-2 mb-2">
+                        <h6 class="fw-bold text-primary"><i class="fas fa-graduation-cap me-2"></i> ACADEMIC DETAILS</h6>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label class="form-label">Collage Name</label>
+                        <input type="text" class="form-control" placeholder="Collage Name" required asp-for="collage">
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">College Branch</label>
+                        <select class="form-select" asp-for="branch">
+                            <option>Computer Science (B.Tech)</option>
+                            <option>Information Technology</option>
+                            <option>Application Dept (BCA/MCA)</option>
+                            <option>Management (BBA/MBA)</option>
+                        </select>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">Technology Stack</label>
+                        <select class="form-select" asp-for="technology">
+                            <option>MERN Full Stack Development</option>
+                            <option>Python & AI/ML</option>
+                            <option>Java Enterprise Edition</option>
+                            <option>Cloud Computing & DevOps</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="row g-4 mb-5">
+                    <div class="col-12 border-bottom pb-2 mb-2">
+                        <h6 class="fw-bold text-primary"><i class="fas fa-credit-card me-2"></i> FEE & PAYMENT</h6>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label class="form-label">Registration Fee (₹)</label>
+                        <input type="text" class="form-control" placeholder="e.g. 5000" asp-for="regfee">
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">Total Course Fee (₹)</label>
+                        <input type="text" class="form-control" placeholder="e.g. 45000" asp-for="totalfee">
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">Payment Method</label>
+                        <br />
+                        <div class="form-check form-check-inline">
+                            <input class="form-check-input" type="radio" value="Cash" asp-for="mode">
+                            <label class="form-check-label">Cash</label>
+                        </div>
+                        <div class="form-check form-check-inline">
+                            <input class="form-check-input" type="radio" value="Online" asp-for="mode">
+                            <label class="form-check-label">Online</label>
+                        </div>
+                    </div>
+                    @* <div class="col-md-4">
+                        <label class="form-label">Payment Method</label>
+                        <select class="form-select" asp-for="mode">
+                            <option value="Cash">Cash</option>
+                            <option value="Online">Online (UPI/Card)</option>
+                            <option value="Bank Transfer">Bank Transfer</option>
+                        </select>
+                    </div> *@
+                </div>
+
+                <div class="row justify-content-end">
+                    <div class="col-md-3">
+                        <button type="reset" class="btn btn-light w-100 mb-2">Reset</button>
+                    </div>
+                    <div class="col-md-4">
+                        <button type="submit" class="btn btn-submit">Save Admission Record</button>
+                    </div>
+                </div>
+
+            </form>
+        </div>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+
+
+
+            @* <div class="card-body">
+
+                @TempData["modeerror"]
+
+                <form asp-action="NewAdmission" method="post">
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label class="form-label">Name</label>
+                            <input type="text" class="form-control" placeholder="Enter your name" asp-for="name">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Email</label>
+                            <input type="email" class="form-control" placeholder="Enter your email" asp-for="email">
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label class="form-label">Mobile</label>
+                            <input type="text" class="form-control" placeholder="Enter mobile number" asp-for="mobile">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Father Name</label>
+                            <input type="text" class="form-control" placeholder="Enter father name" asp-for="fathername">
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label d-block">Gender</label>
+                        <div class="form-check form-check-inline">
+                            <input class="form-check-input" type="radio" value="Male" asp-for="gender">
+                            <label class="form-check-label">Male</label>
+                        </div>
+                        <div class="form-check form-check-inline">
+                            <input class="form-check-input" type="radio" value="Famale"  asp-for="gender">
+                            <label class="form-check-label">Female</label>
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-4">
+                            <label class="form-label">City</label>
+                            <input type="text" class="form-control" placeholder="Enter city" asp-for="city">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">College</label>
+                            <input type="text" class="form-control" placeholder="College name" asp-for="collage">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Branch</label>
+                            <select class="form-select" asp-for="branch">
+                                <option>Select Branch</option>
+                                <option value="Computer Science">Computer Science</option>
+                                <option value="Mechanical">Mechanical</option>
+                                <option value="Civil">Civil</option>
+                                <option value="Electrical">Electrical</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label class="form-label">Technology</label>
+                            <select class="form-select" asp-for="technology">
+                                <option>Select Technology</option>
+                                <option value="Web Development">Web Development</option>
+                                <option value="Python">Python</option>
+                                <option value="Java">Java</option>
+                                <option value="Data Science">Data Science</option>
+                            </select>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">Registration Fees</label>
+                            <input type="number" class="form-control" placeholder="₹" asp-for="regfee">
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">Total Fee</label>
+                            <input type="number" class="form-control" placeholder="₹" asp-for="totalfee">
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label d-block">Payment Method</label>
+                        <div class="form-check form-check-inline">
+                            <input class="form-check-input" type="radio" value="Cash" asp-for="mode">
+                            <label class="form-check-label">Cash</label>
+                        </div>
+                        <div class="form-check form-check-inline">
+                            <input class="form-check-input" type="radio" value="Online" asp-for="mode">
+                            <label class="form-check-label">Online</label>
+                        </div>
+                    </div>
+
+                    <div class="text-center">
+                        <button type="submit" class="btn btn-success px-5">Submit Admission</button>
+                    </div>
+                </form> *@
+
+

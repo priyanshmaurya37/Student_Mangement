@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+This file is used by the publish/package process of your Web project. You can customize the behavior of this process
+by editing this MSBuild file. In order to learn more about this please visit https://go.microsoft.com/fwlink/?LinkID=208121. 
+-->
+<Project>
+  <PropertyGroup>
+    <TimeStampOfAssociatedLegacyPublishXmlFile />
+    <EncryptedPassword>AQAAANCMnd8BFdERjHoAwE/Cl+sBAAAAURV3DN30XkepRC2ltaZNwAAAAAACAAAAAAAQZgAAAAEAACAAAADJRrXoghNt/89t/EaedyIGhRA1vVNpYU8e5wzCPJIwUQAAAAAOgAAAAAIAACAAAADUOyZJrv3edgDtC/0mVv2uOEOMX1UW2xKVv+usFBeIjSAAAADGfDT/iRIGvYj+kuUwRPBhCLweD34WWufTGRADm/V1sUAAAACLymcuOId464NNKXYaWNCl7gNrGC+TTf2elGOu8QssDCN4SuVGZz2NsfKnK0gYFU9OihNYkuE/Jkn6dvF3y2M2</EncryptedPassword>
+    <History>True|2026-02-21T06:26:05.2737772Z||;True|2026-02-21T11:51:37.5056969+05:30||;True|2026-02-20T13:19:43.8978734+05:30||;True|2026-02-20T13:06:07.6171572+05:30||;</History>
+    <LastFailureDetails />
+  </PropertyGroup>
+  <ItemGroup>
+    <DestinationConnectionStrings Include="myconnection">
+      <Value>Server=db42051.databaseasp.net%3b Database=db42051%3b User Id=db42051%3b Password=6z=RK2d%40e_9T%3b Encrypt=False%3b MultipleActiveResultSets=True%3b </Value>
+    </DestinationConnectionStrings>
+  </ItemGroup>
+</Project>

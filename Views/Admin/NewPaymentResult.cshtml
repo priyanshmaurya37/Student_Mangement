@@ -1,0 +1,382 @@
+﻿@model IEnumerable<StudentMangement.Models.newfeepayment>
+@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+    Layout = "_Admin";
+}
+
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Student Fee Records</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
+          rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+
+    <style>
+        :root {
+            --primary-gradient: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
+            --glass-bg: rgba(255, 255, 255, 0.95);
+            --border-color: #e2e8f0;
+        }
+
+        body {
+            background: #f1f5f9;
+            /* Soft grey background */
+            background-image: radial-gradient(#cbd5e1 0.5px, transparent 0.5px);
+            background-size: 24px 24px;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            color: #1e293b;
+        }
+
+        .main-container {
+            margin-top: 20px;
+            padding: 0 10px;
+        }
+
+        /* Modern Card Styling */
+        .table-card {
+            background: var(--glass-bg);
+            border-radius: 24px;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            border: 1px solid white;
+            overflow: hidden;
+            transition: transform 0.3s ease;
+        }
+
+        /* Header with Gradient */
+        .custom-header {
+            background: #ffffff;
+            padding: 25px 30px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .header-title {
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Professional Table Styling */
+        .table {
+            margin-bottom: 0;
+        }
+
+            .table thead th {
+                background-color: #f8fafc;
+                color: #64748b;
+                font-weight: 600;
+                font-size: 0.75rem;
+                text-transform: uppercase;
+                letter-spacing: 1px;
+                padding: 10px;
+                border-top: none;
+                border-bottom: 1px solid var(--border-color);
+            }
+
+            .table tbody td {
+                padding: 20px;
+                font-size: 0.875rem;
+                vertical-align: middle;
+                border-bottom: 1px solid #f1f5f9;
+                transition: background 0.2s ease;
+            }
+
+        .table-hover tbody tr:hover {
+            background-color: #f8fafc !important;
+        }
+
+        /* Advanced Status Pills */
+        .status-pill {
+            padding: 6px 14px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 0.7rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            text-transform: uppercase;
+        }
+
+        .status-pending {
+            background-color: #fef3c7;
+            color: #92400e;
+            border: 1px solid #fcd34d;
+        }
+
+        .status-success {
+            background-color: #dcfce7;
+            color: #166534;
+            border: 1px solid #86efac;
+        }
+
+        /* Typography Helpers */
+        .student-name {
+            color: #0f172a;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .sub-text {
+            color: #64748b;
+            font-size: 0.75rem;
+            margin-top: 2px;
+        }
+
+        .amount-highlight {
+            font-weight: 700;
+            color: #6366f1;
+        }
+
+        .remaining-danger {
+            color: #ef4444;
+            font-weight: 700;
+        }
+
+        /* Icon styling */
+        .icon-box {
+            width: 32px;
+            height: 32px;
+            background: #f1f5f9;
+            border-radius: 8px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 10px;
+            color: #6366f1;
+        }
+
+        .btn-export {
+            background: white;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 8px 16px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            color: #475569;
+            transition: all 0.2s;
+        }
+
+            .btn-export:hover {
+                background: #f8fafc;
+                border-color: #cbd5e1;
+            }
+
+        /* 1. Keyframes for Smooth Entrance */
+        @@keyframes slideInUp {
+            0% {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @@keyframes glowLine {
+            0% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        /* 2. Custom Header - Modern Glass Look */
+        .custom-header {
+            background: linear-gradient(90deg, #bfbfc6, #6366f1);
+            padding: 25px 30px;
+            border-bottom: 1px solid #e2e8f0;
+            position: relative;
+            animation: slideInUp 0.6s ease-out;
+        }
+
+            /* Header ke niche animated gradient line */
+            .custom-header::after {
+                content: "";
+                position: absolute;
+                bottom: 0;
+                left: 0;
+                width: 100%;
+                height: 4px;
+                background: linear-gradient(90deg, #6366f1, #a855f7, #6f455a, #6366f1);
+                background-size: 300% 300%;
+                animation: glowLine 4s ease infinite;
+            }
+
+        .header-title {
+            font-weight: 800;
+            font-size: 1.6rem;
+            background: linear-gradient(135deg, #1e293b 0%, #4f46e5 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -0.8px;
+        }
+
+        /* 3. Thead Styling - Bold & Vibrant */
+        .table thead th {
+            background: #f8fafc;
+            /* Light Slate base */
+            color: #475569;
+            font-weight: 700;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            padding: 20px;
+            border: none;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+            /* Hover effect on Column Headers */
+            .table thead th:hover {
+                color: #6366f1;
+                background: #eff6ff;
+            }
+
+        /* 4. Table Body - Subtle Colors */
+        .table tbody tr {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            animation: slideInUp 0.5s ease-out backwards;
+        }
+
+            /* Staggered Row Animation (Pehli row pehle aayegi, fir dusri) */
+            .table tbody tr:nth-child(1) {
+                animation-delay: 0.1s;
+            }
+
+            .table tbody tr:nth-child(2) {
+                animation-delay: 0.2s;
+            }
+
+            .table tbody tr:nth-child(3) {
+                animation-delay: 0.3s;
+            }
+
+        /* 5. Row Hover - Floating Effect */
+        .table-hover tbody tr:hover {
+            background-color: #ffffff !important;
+            transform: scale(1.01) translateY(-3px);
+            box-shadow: 0 12px 24px -10px rgba(0, 0, 0, 0.15);
+            z-index: 5;
+            position: relative;
+            border-radius: 12px;
+        }
+
+            /* Row ke andar ke texts ka color boost */
+            .table-hover tbody tr:hover .student-name {
+                color: #6366f1;
+            }
+
+        /* 6. Special Badge Colors */
+        .status-pill {
+            transition: transform 0.2s;
+        }
+
+            .status-pill:hover {
+                transform: scale(1.1);
+            }
+
+        .bg-soft-primary {
+            background: #eef2ff;
+            color: #4f46e5;
+            border: 1px solid #c7d2fe;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container-fluid main-container">
+        <div class="table-card">
+            <div class="custom-header d-flex justify-content-between align-items-center">
+                <div>
+                    <h4 class="mb-0 header-title">Fee Management System</h4>
+                    <p class="text-muted small mb-0">Overview of student financial records</p>
+                </div>
+                <div class="d-flex gap-2">
+                    <button class="btn-export"><i class="bi bi-download me-2"></i>Export</button>
+                    <span class="badge bg-dark rounded-pill px-3 py-2 d-flex align-items-center">2 Total</span>
+                </div>
+            </div>
+
+            <div class="table-responsive">
+                <table class="table table-hover">
+                    <thead>
+                        <tr>
+                            <th class="ps-2">ID</th>
+                            <th>Student Details</th>
+                            <th>Contact Info</th>
+                            <th>Branch & Technology</th>
+                            <th>Fee Structure</th>
+                            <th>Payment Status</th>
+                            <th>Last Pay</th>
+                            <th>Mode</th>
+                            <th class="pe-4 text-end">Date</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td class="ps-1 fw-bold">#@item.id</td>
+                                <td>
+                                    <div class="fw-bold text-primary">@item.name</div>
+                                    <small class="text-muted">@item.studentid</small><br>
+                                    <small class="text-secondary">@item.fathername</small>
+                                </td>
+                                <td>
+                                    <div><i class="bi bi-envelope small"></i> @item.email</div>
+                                    <div><i class="bi bi-phone small"></i> +91 @item.mobile</div>
+                                </td>
+                                <td>
+                                    <div class="fw-bold">@item.collage</div>
+                                    <span class="badge bg-light text-dark border">@item.technology</span>
+                                </td>
+                                <td>
+                                    <div class="price-text">Total: @item.totalFee</div>
+                                    <div class="small text-success">Reg: @item.regFee</div>
+                                </td>
+                                <td>
+                                    <span class="status-pill status-pending">@item.feeStatus</span>
+                                    <div class="remaining-text small mt-1">Rem: @item.remainingFee</div>
+                                </td>
+                                <td>
+                                    <div class="fw-bold text-success">+ @item.amount</div>
+                                    <small class="text-muted">Amount Paid</small>
+                                </td>
+                                <td>
+                                    <div class="badge bg-dark">@item.paymentmode</div>
+                                    <div class="small text-muted">@item.paymentid</div>
+                                </td>
+                                <td class="pe-3 text-end text-muted small">@item.date</td>
+                            </tr>
+
+                        }
+
+                    </tbody>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+</body>
+
+</html>

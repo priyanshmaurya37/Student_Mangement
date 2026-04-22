@@ -1,0 +1,435 @@
+﻿@model IEnumerable<StudentMangement.Models.allstudents>
+@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+    Layout = "_Admin";
+}
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admission Records</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+
+
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script src="//cdn.datatables.net/2.3.6/js/dataTables.min.js"></script>
+    <link rel="stylesheet" href="//cdn.datatables.net/2.3.6/css/dataTables.dataTables.min.css"   />
+    <style>
+        :root {
+            --primary-gradient: linear-gradient(90deg, #4f46e5, #7c3aed, #db2777);
+            --bg-soft: #f8fafc;
+        }
+
+        body {
+            background-color: #f1f5f9;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            /* padding: 40px 20px; */
+        }
+
+        /* Card & Header Styling */
+        .admission-card {
+            background: #ffffff;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.05);
+            border: 1px solid #e2e8f0;
+            overflow: hidden;
+            animation: fadeIn 0.8s ease-out;
+        }
+        /* Table Styling */
+        .table thead th {
+            background-color: #f8a7eb;
+            color: #000000;
+            font-weight: 700;
+            font-size: 0.80rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: 20px;
+            border: none;
+        }
+
+        .table tbody td {
+            padding: 18px 20px;
+            vertical-align: middle;
+            font-size: 0.85rem;
+            border-bottom: 1px solid #f1f5f9;
+            transition: all 0.3s ease;
+        }
+
+        /* Row Hover Effect */
+        .table-hover tbody tr:hover {
+            background-color: #f8fafc !important;
+            transform: scale(1.005) translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            z-index: 10;
+            position: relative;
+        }
+
+        /* Specific Field Styling */
+        .name-cell {
+            font-weight: 600;
+            color: #1e293b;
+        }
+
+        .sub-info {
+            font-size: 0.75rem;
+            color: #64748b;
+            margin-top: 2px;
+        }
+
+        .tech-badge {
+            background: #eef2ff;
+            color: #4338ca;
+            border: 1px solid #c7d2fe;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 0.7rem;
+        }
+
+        .amount-bold {
+            font-weight: 700;
+            color: #0f172a;
+        }
+
+        .date-text {
+            color: #64748b;
+            font-weight: 500;
+            font-size: 0.8rem;
+        }
+
+        .method-tag {
+            background: #f1f5f9;
+            color: #475569;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            border: 1px solid #e2e8f0;
+        }
+
+        /* 2. Super Premium Header - Refined */
+        .premium-header {
+            background: linear-gradient(90deg, #bfbfc6, #6366f1);
+            backdrop-filter: blur(10px);
+            padding: 20px 30px;
+            border-bottom: 1px solid #edf2f7;
+            display: flex;
+            justify-content: space-between;
+            align-items: center; /* Vertical Center alignment */
+            gap: 20px;
+            transition: all 0.3s ease;
+        }
+
+        /* Logo Section */
+        .brand-logo {
+            width: 46px;
+            height: 46px;
+            background: linear-gradient(135deg, #fc187b 0%, #a855f7 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.4rem;
+            box-shadow: 0 10px 15px -3px rgba(99, 102, 241, 0.3);
+            flex-shrink: 0; /* Logo ko chota hone se rokne ke liye */
+            margin-right: 12px;
+        }
+
+        /* Title Styling */
+        .premium-header h3 {
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: #1e293b;
+            margin-bottom: 2px;
+            letter-spacing: -0.5px;
+        }
+
+        .premium-header p {
+            font-size: 0.8rem;
+            color: #64748b;
+            font-weight: 500;
+        }
+
+        /* Button Styling */
+        .btn-primary {
+            background: linear-gradient(135deg, #e42695 0%, #4f46e5 100%);
+            border: none;
+            padding: 10px 24px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(99, 102, 241, 0.2);
+        }
+
+            .btn-primary:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 8px 15px rgba(99, 102, 241, 0.3);
+                background: linear-gradient(135deg, #4f46e5 0%, #e42695 100%);
+            }
+
+        /* Responsive Fix for Header */
+        @@media (max-width: 768px) {
+            .premium-header {
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 15px;
+            }
+
+                .premium-header .d-flex.gap-3 {
+                    width: 100%;
+                    margin-top: 15px;
+                }
+        }
+
+        /* 5. Modern Action Buttons */
+        .action-group {
+            display: flex;
+            gap: 8px;
+            justify-content: center;
+        }
+
+        .act-btn {
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            transition: 0.3s;
+        }
+
+        .btn-edit {
+            background: #e0e7ff;
+            color: #4338ca;
+        }
+
+        .btn-print {
+            background: #fef9c3;
+            color: #854d0e;
+        }
+
+        .btn-delete {
+            background: #fee2e2;
+            color: #b91c1c;
+        }
+
+        .act-btn:hover {
+            transform: translateY(-3px) rotate(8deg);
+            color: white;
+        }
+
+        .btn-edit:hover {
+            background: #4338ca;
+        }
+
+        .btn-print:hover {
+            background: #854d0e;
+        }
+
+        .btn-delete:hover {
+            background: #b91c1c;
+        }
+
+        /* Column Widths */
+        .col-id {
+            width: 6%;
+        }
+
+        .col-stu {
+            width: 18%;
+        }
+
+        .col-con {
+            width: 16%;
+        }
+
+        .col-aca {
+            width: 14%;
+        }
+
+        .col-tech {
+            width: 12%;
+        }
+
+        .col-fee {
+            width: 12%;
+        }
+
+        .col-pay {
+            width: 12%;
+        }
+
+        .col-act {
+            width: 10%;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container-fluid">
+        @TempData["err"]
+        <div class="admission-card">
+            <div class="premium-header">
+                <div class="d-flex align-items-center">
+                    <div class="brand-logo"><i class="bi bi-mortarboard-fill"></i></div>
+                    <div>
+                        <h3 class="fw-800 mb-0" style="letter-spacing: -1px;">Delete Admissions Student</h3>
+                        <p class="text-muted small mb-0"><i class="bi bi-calendar3 me-1"></i> Session 2026-27 | Lucknow Campus</p>
+                    </div>
+                </div>
+                @* <div class="d-flex gap-5">
+                    <button class="btn btn-primary btn-sm rounded-3 px-4 fw-bold shadow"><i class="bi bi-plus-lg"></i> Add New Admission</button>
+                </div> *@
+            </div>
+
+            <div class="table-responsive">
+                <table id="myTable" class="table table-hover mb-0">
+                    <thead>
+                        <tr>
+                            <th class="ps-4">ID</th>
+                            <th>Student & Parent</th>
+                            <th>Contact & City</th>
+                            <th>Academic Details</th>
+                            <th>Technology</th>
+                            <th>Fee Plan (Reg/Total)</th>
+                            @* <th>Transaction</th> *@
+                            <th class="pe-4 text-end">Date</th>
+                            <th class="text-center col-act">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td class="ps-4 fw-bold text-muted">#@item.id</td>
+                                <td>
+                                    <div class="name-cell">@item.name</div>
+                                    <div class="sub-info">F/N: Mr. @item.fathername</div>
+                                    <div class="sub-info text-primary"><i class="bi bi-gender-male me-1"></i>@item.gender</div>
+                                </td>
+                                <td>
+                                    <div class="fw-medium">
+                                        @item.email
+                                        @if (item.emailverification == false)
+                                        {
+                                            <a asp-action="VarifyEmail" asp-route-id="@item.id" class="fw-semibold">
+                                                <i class="bi bi-exclamation-circle-fill text-warning ms-1" style="font-size: 1rem;" title="Verification Pending"></i>
+                                            </a>
+                                        }
+
+                                        else
+                                        {
+                                            <span class="fw-semibold">
+                                                <i class="bi bi-patch-check-fill text-success ms-1" style="font-size: 1rem;" title="Verified Email"></i>
+                                            </span>
+
+                                        }
+                                    </div>
+                                    <div class="sub-info">+91 @item.mobile</div>
+                                    <div class="sub-info"><i class="bi bi-geo-alt-fill me-1"></i>@item.city</div>
+                                </td>
+                                <td>
+                                    <div class="fw-semibold">@item.collage</div>
+                                    <div class="sub-info">Branch: @item.branch</div>
+                                </td>
+                                <td>
+                                    <span class="tech-badge text-uppercase">@item.technology</span>
+                                </td>
+                                <td>
+                                    <div class="amount-bold">Total: ₹@item.totalfee</div>
+                                    <div class="text-success small fw-bold">Reg: ₹@item.regfee</div>
+                                    <div class="method-tag mt-1">@item.paymentid</div>
+                                </td>
+                                @* <td>
+                                    <div class="amount-bold text-primary">₹5,000 Paid</div>
+                                    <div class="method-tag mt-1">UPI / PhonePe</div>
+                                </td> *@
+                                <td class="pe-4 text-end date-text">@item.date</td>
+                                <td>
+                                    <div class="action-group">
+                                        <a class="act-btn btn-edit" title="Restore" asp-action="Restore" asp-route-id="@item.id"><i class="fa-solid fa-rotate-left"></i></a>
+                                        
+                                        <a class="act-btn btn-delete" title="Delete" asp-action="DeletPermanent" asp-route-id="@item.id"><i class="bi bi-trash3"></i></a>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        $(document).ready(function(){
+            let table = new DataTable('#myTable');
+        });
+    </script>
+</body>
+</html>
+
+
+
+
+            @*     <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Mobile</th>
+                    <th>Email</th>
+                    <th>Father's Name</th>
+                    <th>Gender</th>
+                    <th>City</th>
+                    <th>College</th>
+                    <th>Branch</th>
+                    <th>Technology</th>
+                    <th>Registration Fees</th>
+                    <th>Total Fee</th>
+                    <th>Payment</th>
+                    <th>Paymeny Method</th>
+                    <th>Date</th>
+                    <th>Edit</th>
+                    <th>Delete</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@item.id</td>
+                        <td>@item.name</td>
+                        <td>@item.mobile</td>
+                        <td>@item.email</td>
+                        <td>@item.fathername</td>
+                        <td>@item.gender</td>
+                        <td>@item.city</td>
+                        <td>@item.collage</td>
+                        <td>@item.branch</td>
+                        <td>@item.technology</td>
+                        <td>@item.regfee</td>
+                        <td>@item.totalfee</td>
+                        <td>@item.mode</td>
+                        <td>@item.paymentid</td>
+                        <td>@item.date</td>
+                        <td>
+                            <a asp-action="Restore" asp-route-id="@item.id" class="btn btn-success">Restore</a>
+                        </td>
+                        <td>
+                            <a asp-action="DeletPermanent" asp-route-id="@item.id" class="btn btn-primary">Dalet Permanent</a>
+                        </td>
+                    </tr>
+                }
+            </tbody> *@
+  

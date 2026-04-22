@@ -1,0 +1,108 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment Page</title>
+</head>
+
+<body>
+
+    
+        
+        <input type="hidden" id="name" required value="@TempData["name"]" />
+        
+        
+        <input type="hidden" id="email" required value="@TempData["email"]" />
+        
+        
+        <input type="hidden" id="mobile" required value="@TempData["mobile"]" />
+        
+        
+        <input type="hidden" id="amount" required value="@TempData["regfee"]" />
+        
+       
+    
+
+    <script src="https://code.jquery.com/jquery-3.7.1.js"></script>
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
+    <script>
+        $(document).ready(function () {
+
+            // $("#onlineform").submit(function (e) {
+            //     e.preventDefault();
+            //     $("#btn1").prop("disabled", true);
+
+                var amt = $("#amount").val();
+
+                $.ajax({
+                    url: "https://phpcrud.himanshukashyap.com/rzp/createOrder.php?amount=" + amt,
+                    type: "get",
+                    error: function () {
+                        alert("Error in AJAX");
+                    },
+                    success: function (data) {
+
+                        var token = data.token;
+                        var key = data.key;
+
+                        // Configure all parameters for payment
+                        var options = {
+                            "key": key,
+                            "amount": amt * 100,
+                            "currency": "INR",
+                            "name": "DigiCoders Technologies",
+                            "description": "Test Transaction",
+                            "image": "https://phpcrud.himanshukashyap.com/rzp/logo.jpg",
+                            "order_id": token,
+                            "callback_url": "https://eneqd3r9zrjok.x.pipedream.net/",
+                            "prefill": {
+                                "name": $("#name").val(),
+                                "email": $("#email").val(),
+                                "contact": $("#mobile").val()
+                            },
+                            "notes": {
+                                "address": "DigiCoders Technologies Private Limited, Lucknow, UP"
+                            },
+                            "theme": {
+                                "color": "#3399cc"
+                            },
+
+                            // Handle Success Response
+                            "handler": function (response) {
+                                alert("Payment Success");
+                                window.location.href = "http://localhost:5005/Admin/Payment_Success?paymentid="+response.Razorpay_payment_id;
+                            }
+                        };
+
+                        // Initialize Razorpay SDK
+                        var rzp1 = new Razorpay(options);
+
+                        // Open Razorpay
+                        rzp1.open();
+
+
+                        // Handle Payment Fail Response
+                        rzp1.on('payment.failed', function (response) {
+                            alert("Payment Failed");
+                            window.location.href = "http://localhost:5005/Admin/Payment_Failed";
+                        });
+
+                    }
+                });
+
+            });
+
+        // });
+    </script>
+
+</body>
+
+</html>

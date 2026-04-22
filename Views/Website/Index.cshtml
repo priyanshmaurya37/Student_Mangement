@@ -1,0 +1,209 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+    Layout = "_Website";
+}
+<style>
+    :root {
+        --primary: #4f46e5;
+        --accent: #06b6d4;
+        --dark: #0f172a;
+        --light: #f8fafc;
+    }
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    body {
+        background-color: var(--dark);
+        color: var(--light);
+        overflow-x: hidden;
+    }
+
+    /* Hero Container */
+    .hero-section {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 40px 20px;
+        background: radial-gradient(circle at top right, rgba(79, 70, 229, 0.15), transparent), radial-gradient(circle at bottom left, rgba(6, 182, 212, 0.15), transparent);
+        position: relative;
+    }
+
+    /* Decorative Elements */
+    .circle-blob {
+        position: absolute;
+        width: 400px;
+        height: 400px;
+        background: var(--primary);
+        filter: blur(120px);
+        opacity: 0.2;
+        z-index: 0;
+        border-radius: 50%;
+    }
+
+    .content-box {
+        position: relative;
+        z-index: 1;
+        text-align: center;
+        max-width: 900px;
+        background: rgba(255, 255, 255, 0.03);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        padding: 60px 40px;
+        border-radius: 40px;
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    }
+
+    .badge {
+        background: rgba(79, 70, 229, 0.2);
+        color: #818cf8;
+        padding: 8px 20px;
+        border-radius: 100px;
+        font-size: 14px;
+        font-weight: 600;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        display: inline-block;
+        margin-bottom: 20px;
+        border: 1px solid rgba(79, 70, 229, 0.3);
+    }
+
+    h1 {
+        font-size: clamp(2.5rem, 8vw, 4.5rem);
+        font-weight: 800;
+        line-height: 1.1;
+        margin-bottom: 24px;
+        background: linear-gradient(to right, #fff, #94a3b8);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+        h1 span {
+            background: linear-gradient(to right, #818cf8, #22d3ee);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+    .description {
+        font-size: 18px;
+        color: #94a3b8;
+        margin-bottom: 40px;
+        line-height: 1.6;
+        max-width: 700px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .btn-group {
+        display: flex;
+        gap: 20px;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .btn {
+        padding: 16px 35px;
+        border-radius: 14px;
+        font-size: 16px;
+        font-weight: 600;
+        text-decoration: none;
+        transition: all 0.3s ease;
+        cursor: pointer;
+    }
+
+    .btn-primary {
+        background: var(--primary);
+        color: white;
+        border: none;
+        box-shadow: 0 10px 20px -5px rgba(79, 70, 229, 0.4);
+    }
+
+        .btn-primary:hover {
+            background: #4338ca;
+            transform: translateY(-3px);
+            box-shadow: 0 15px 25px -5px rgba(79, 70, 229, 0.5);
+        }
+
+    .btn-outline {
+        background: transparent;
+        color: white;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+        .btn-outline:hover {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: white;
+        }
+
+    /* Stats Section Inside Box */
+    .stats {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+        margin-top: 50px;
+        padding-top: 40px;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .stat-item h3 {
+        font-size: 28px;
+        color: white;
+    }
+
+    .stat-item p {
+        font-size: 13px;
+        color: #64748b;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    @@media (max-width: 600px) {
+        .stats {
+            grid-template-columns: 1fr;
+        }
+
+        .content-box {
+            padding: 40px 20px;
+        }
+    }
+</style>
+
+<section class="hero-section">
+    <div class="circle-blob"></div>
+
+    <div class="content-box">
+        <div class="badge">Accredited A++ Institute</div>
+        <h1>Empowering Future Leaders at <span>PM College</span></h1>
+
+        <p class="description">
+            Join a legacy of excellence and innovation. At PM College, we provide world-class facilities and expert mentorship to help you shape a brilliant career.
+        </p>
+
+        <div class="btn-group">
+            <a class="btn btn-primary">Apply Now 2026</a>
+            <a asp-action="Index" asp-controller="Home" class="btn btn-outline">Admin Login</a>
+        </div>
+
+        <div class="stats">
+            <div class="stat-item">
+                <h3>15k+</h3>
+                <p>Students</p>
+            </div>
+            <div class="stat-item">
+                <h3>120+</h3>
+                <p>Expert Faculty</p>
+            </div>
+            <div class="stat-item">
+                <h3>95%</h3>
+                <p>Placement Rate</p>
+            </div>
+        </div>
+    </div>
+</section>

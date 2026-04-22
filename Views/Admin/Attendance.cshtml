@@ -1,0 +1,115 @@
+﻿@model IEnumerable<StudentMangement.Models.batch>
+@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+    ViewBag.Title = "Attendance Data";
+    Layout = "_Admin";
+}
+<h1 class="text-center my-4 fw-bold display-6 text-gradient">
+    Attendance will be shown here
+</h1>
+
+<form method="post" asp-action="saveattendance">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-7">
+
+                <div class="card premium-card border-0">
+
+                    <div class="card-body p-5">
+
+                        <!-- Batch -->
+                        <div class="mb-4">
+                            <label class="form-label fw-semibold">Select Batch</label>
+                            <select id="batchid" name="batchid" class="form-select premium-input">
+                                <option> --Select Batch-- </option>
+                                @foreach (var item in Model)
+                                {
+                                    <option value="@item.id">@item.batch_name</option>
+                                }
+                            </select>
+                        </div>
+
+                        <!-- Date -->
+                        <div class="mb-4">
+                            <label class="form-label fw-semibold">Date</label>
+                            @{
+                                var date = DateTime.Now.ToString("yyyy-MM-dd");
+                            }
+                            <input class="form-control premium-input" type="date" name="date" value="@date" />
+                        </div>
+
+                        <!-- Show Button -->
+                        <div class="d-grid mb-4">
+                            <button type="button"
+                                    onclick="getstudentdata()"
+                                    class="btn premium-btn btn-lg rounded-pill">
+                                Show Students
+                            </button>
+                        </div>
+
+                        <!-- Table -->
+                        <div class="table-responsive">
+                            <table class="table table-hover align-middle text-center premium-table">
+                                <thead>
+                                    <tr>
+                                        <th>Id</th>
+                                        <th>Student Name</th>
+                                        <th>Remark</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="batchdata">
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <!-- Submit -->
+                        <div class="d-grid mt-4">
+                            <button type="submit"
+                                    class="btn premium-btn btn-lg rounded-pill">
+                                Save Attendance
+                            </button>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</form>
+
+
+<script>
+    
+
+    function getstudentdata()
+    {
+        var id = batchid.value;
+        console.log(id);
+
+        fetch ("http://localhost:5005/api/AdminApi/getstudentdata/"+id)
+        .then((res)=>{
+            return res.json();
+        })
+        .then((data)=>{
+            // console.log(data);
+
+            batchdata.innerHTML = "";
+            for(student of data){
+                
+                var row = `
+                <tr>
+                        <td>${student.studentid}</td>
+                    <td>${student.students.name}</td>
+                    <td>
+                        <input name = "studentid" type="checkbox" value="${student.studentid}"/>
+                    </td>
+                </tr>
+                `;
+                batchdata.innerHTML += row;
+            }
+        })
+    }
+</script>

@@ -1,0 +1,222 @@
+﻿
+@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+
+
+                  @*   <form method="post" asp-action="CheckOTP">
+                        <!-- Email -->
+                        <div class="mb-3">
+                            <label class="form-label">Email Address</label>
+                            <input type="email" class="form-control" placeholder="@ViewBag.email" readonly>
+                        </div>
+
+                        <!-- OTP -->
+                        <label class="form-label">Enter OTP</label>
+                        <input type="number" class="form-control mb-3" placeholder="OTP" name="OTP">
+
+
+                        <!-- Button -->
+                        <button class="btn btn-primary w-100">Submit OTP</button>
+                    </form>
+
+                    <p class="text-center text-muted mt-3 mb-0" style="font-size:14px;">
+                        Rensend OTP
+                        <a href="#">Resend</a> *@
+
+
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Verification | PM College</title>
+        <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+        <style>
+            :root {
+                --primary: #6366f1;
+                --bg-dark: #0f172a;
+                --glass: rgba(255, 255, 255, 0.03);
+                --border: rgba(255, 255, 255, 0.1);
+                --text-main: #f8fafc;
+                --text-dim: #94a3b8;
+            }
+
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+                font-family: 'Plus Jakarta Sans', sans-serif;
+            }
+
+            body {
+                height: 100vh;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                background: radial-gradient(circle at center, #1e1b4b 0%, var(--bg-dark) 100%);
+                color: var(--text-main);
+                padding: 20px;
+            }
+
+            .verification-card {
+                background: var(--glass);
+                backdrop-filter: blur(20px);
+                border: 1px solid var(--border);
+                padding: 45px 35px;
+                border-radius: 32px;
+                width: 100%;
+                max-width: 420px;
+                text-align: center;
+                box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+                animation: fadeIn 0.8s ease-out;
+            }
+
+           @@keyframes fadeIn {
+                from {
+                    opacity: 0;
+                    transform: translateY(20px);
+                }
+
+                to {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+            }
+
+            h2 {
+                font-size: 28px;
+                font-weight: 700;
+                margin-bottom: 10px;
+                background: linear-gradient(to right, #fff, #94a3b8);
+                -webkit-background-clip: text;
+                -webkit-text-fill-color: transparent;
+            }
+
+            p {
+                color: var(--text-dim);
+                font-size: 14px;
+                margin-bottom: 30px;
+            }
+
+            .form-group {
+                text-align: left;
+                margin-bottom: 20px;
+            }
+
+                .form-group label {
+                    display: block;
+                    font-size: 13px;
+                    font-weight: 600;
+                    margin-bottom: 8px;
+                    margin-left: 5px;
+                    color: var(--text-main);
+                }
+
+            /* Email & OTP Input Styling */
+            .input-field {
+                width: 100%;
+                background: rgba(255, 255, 255, 0.05);
+                border: 1px solid var(--border);
+                border-radius: 14px;
+                padding: 14px 18px;
+                color: white;
+                font-size: 15px;
+                transition: all 0.3s ease;
+            }
+
+            .otp-input {
+                text-align: center;
+                font-size: 24px;
+                letter-spacing: 15px;
+                font-weight: 700;
+                text-indent: 15px;
+            }
+
+            .input-field:focus {
+                outline: none;
+                border-color: var(--primary);
+                background: rgba(99, 102, 241, 0.08);
+                box-shadow: 0 0 15px rgba(99, 102, 241, 0.2);
+            }
+
+            .submit-btn {
+                width: 100%;
+                padding: 15px;
+                background: var(--primary);
+                color: white;
+                border: none;
+                border-radius: 14px;
+                font-size: 16px;
+                font-weight: 700;
+                cursor: pointer;
+                transition: all 0.3s ease;
+                margin-top: 10px;
+            }
+
+                .submit-btn:hover {
+                    background: #4f46e5;
+                    transform: translateY(-2px);
+                    box-shadow: 0 10px 20px rgba(99, 102, 241, 0.3);
+                }
+
+            .footer-action {
+                margin-top: 25px;
+                font-size: 13px;
+                color: var(--text-dim);
+            }
+
+            .resend-link {
+                color: var(--primary);
+                text-decoration: none;
+                font-weight: 600;
+                cursor: pointer;
+            }
+
+                .resend-link:hover {
+                    text-decoration: underline;
+                }
+
+            /* Responsive Fix */
+            @@media (max-width: 400px) {
+                .verification-card {
+                    padding: 35px 20px;
+                }
+            }
+        </style>
+    </head>
+    <body>
+
+        <div class="verification-card">
+            <h2>Verify Identity</h2>
+            <p>Please confirm your email and enter the OTP code.</p>
+
+            <form method="post" asp-action="CheckOTP">
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" class="input-field" placeholder="@ViewBag.email" readonly>
+                </div>
+
+                <div class="form-group">
+                    <label>4-Digit OTP Code</label>
+                    <input type="number"
+                           name="OTP"
+                           class="input-field otp-input"
+                           maxlength="4"
+                           placeholder="0000"
+                           @* oninput="this.value = this.value.replace(/[^0-9]/g, '');" *@
+                           required>
+                </div>
+
+                <button type="submit" class="submit-btn">Verify & Proceed</button>
+            </form>
+
+            <div class="footer-action">
+                Didn't get the code? <span class="resend-link">Resend OTP</span>
+            </div>
+        </div>
+
+    </body>
+</html>

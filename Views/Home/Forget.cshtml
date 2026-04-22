@@ -1,0 +1,223 @@
+﻿@model StudentMangement.Models.admin
+@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+
+
+        @* <form method="post" asp-action="VerifyEmail">
+            <div class="mb-3">
+                <input type="email" class="form-control" id="email" placeholder="Enter your email" required name="email">
+            </div>
+            <button type="submit" class="btn btn-primary w-100">Email OTP Send</button>
+        </form> *@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Forgot Password | PM College</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6366f1;
+            --primary-hover: #4f46e5;
+            --bg-dark: #0f172a;
+            --glass: rgba(255, 255, 255, 0.03);
+            --border: rgba(255, 255, 255, 0.1);
+            --text-main: #f8fafc;
+            --text-dim: #94a3b8;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        body {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: radial-gradient(circle at center, #1e1b4b 0%, var(--bg-dark) 100%);
+            padding: 20px;
+            color: var(--text-main);
+        }
+
+            /* Animated Glow Background */
+            body::before {
+                content: '';
+                position: absolute;
+                width: 300px;
+                height: 300px;
+                background: var(--primary);
+                filter: blur(130px);
+                opacity: 0.15;
+                z-index: -1;
+            }
+
+        .forgot-card {
+            background: var(--glass);
+            backdrop-filter: blur(15px);
+            border: 1px solid var(--border);
+            padding: 45px 35px;
+            border-radius: 28px;
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            animation: slideUp 0.6s ease-out;
+        }
+
+        @@keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .icon-box {
+            width: 70px;
+            height: 70px;
+            background: rgba(99, 102, 241, 0.1);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            margin: 0 auto 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+            .icon-box svg {
+                width: 35px;
+                height: 35px;
+                stroke: var(--primary);
+            }
+
+        h2 {
+            font-size: 26px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            letter-spacing: -0.5px;
+        }
+
+        p {
+            color: var(--text-dim);
+            font-size: 15px;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+
+        .input-group {
+            text-align: left;
+            margin-bottom: 25px;
+        }
+
+            .input-group label {
+                display: block;
+                font-size: 13px;
+                font-weight: 600;
+                margin-bottom: 8px;
+                color: var(--text-main);
+                margin-left: 4px;
+            }
+
+            .input-group input {
+                width: 100%;
+                padding: 14px 18px;
+                background: rgba(255, 255, 255, 0.05);
+                border: 1px solid var(--border);
+                border-radius: 12px;
+                color: white;
+                font-size: 15px;
+                transition: all 0.3s ease;
+            }
+
+                .input-group input:focus {
+                    outline: none;
+                    border-color: var(--primary);
+                    background: rgba(255, 255, 255, 0.08);
+                    box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.15);
+                }
+
+        .reset-btn {
+            width: 100%;
+            padding: 14px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-bottom: 20px;
+        }
+
+            .reset-btn:hover {
+                background: var(--primary-hover);
+                transform: translateY(-2px);
+                box-shadow: 0 10px 20px -5px rgba(99, 102, 241, 0.4);
+            }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            color: var(--text-dim);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+            .back-link:hover {
+                color: white;
+            }
+
+            .back-link svg {
+                margin-right: 8px;
+                width: 16px;
+                height: 16px;
+            }
+    </style>
+</head>
+<body>
+
+    <div class="forgot-card">
+        <div class="icon-box">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 5.25a3 3 0 013 3m3 0a6 6 0 01-7.029 5.912c-.563-.097-1.159.026-1.563.43L10.5 17.25H8.25v2.25H6v2.25H2.25v-2.818c0-.597.237-1.17.659-1.591l6.499-6.499c.404-.404.527-1 .43-1.563A6 6 0 1121.75 8.25z" />
+            </svg>
+        </div>
+
+        <h2>Forgot Password?</h2>
+        <p>No worries! Enter your email and we'll send you instructions to reset your password.</p>
+
+        <form method="post" asp-action="VerifyEmail">
+            <div class="input-group">
+                <label>Email Address</label>
+                <input type="email" placeholder="Enter your registered email" id="email" name="email" required>
+            </div>
+
+            <button type="submit" class="reset-btn">Send Reset Link</button>
+        </form>
+
+        <a asp-action="Index" class="back-link">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18" />
+            </svg>
+            Back to Login
+        </a>
+    </div>
+
+</body>
+</html>

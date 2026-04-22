@@ -1,0 +1,13 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+
+}
+<h1>Enter Email OTP</h1>
+<form method="post" asp-action="VerifyOTP">
+    <label>Enter OTP</label>
+    <input type="text" name="otp"/>
+    <button>Submit</button>
+</form>
+<a asp-action="VarifyEmail" asp-route-id="@ViewBag.id">Resent OTP</a>

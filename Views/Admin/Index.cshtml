@@ -1,0 +1,127 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+    Layout = "_Admin";
+}
+<div id="content">
+    <nav class="navbar navbar-expand-lg navbar-light bg-white pm-card mb-4 px-3 py-2 animate__animated animate__fadeInDown">
+        <button type="button" id="sidebarCollapse" class="btn-toggle">
+            <i class="fas fa-align-left"></i>
+        </button>
+        <div class="ms-auto d-flex align-items-center">
+            <div class="dropdown">
+                <a class="nav-link dropdown-toggle text-dark" href="#" role="button" data-bs-toggle="dropdown">
+                    <img src="https://ui-avatars.com/api/?name=PM+College&background=random" class="rounded-circle me-2" width="30">
+                    Admin
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="row g-4 mb-4">
+        <div class="col-6 col-lg-3 animate__animated animate__zoomIn">
+            <div class="pm-card p-4 h-100">
+                <div class="card-icon-box bg-gradient-blue">
+                    <i class="fas fa-users"></i>
+                </div>
+                <h3 class="fw-bold">1,482</h3>
+                <p class="text-muted mb-0 small">Total Students</p>
+            </div>
+        </div>
+        <div class="col-6 col-lg-3 animate__animated animate__zoomIn" style="animation-delay: 0.1s;">
+            <div class="pm-card p-4 h-100">
+                <div class="card-icon-box bg-gradient-green">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <h3 class="fw-bold">92%</h3>
+                <p class="text-muted mb-0 small">Today Attendance</p>
+            </div>
+        </div>
+        <div class="col-6 col-lg-3 animate__animated animate__zoomIn" style="animation-delay: 0.2s;">
+            <div class="pm-card p-4 h-100">
+                <div class="card-icon-box bg-gradient-orange">
+                    <i class="fas fa-rupee-sign"></i>
+                </div>
+                <h3 class="fw-bold">85k</h3>
+                <p class="text-muted mb-0 small">Fees Collected</p>
+            </div>
+        </div>
+        <div class="col-6 col-lg-3 animate__animated animate__zoomIn" style="animation-delay: 0.3s;">
+            <div class="pm-card p-4 h-100">
+                <div class="card-icon-box bg-gradient-red">
+                    <i class="fas fa-clock"></i>
+                </div>
+                <h3 class="fw-bold">12</h3>
+                <p class="text-muted mb-0 small">Pending Batches</p>
+            </div>
+        </div>
+    </div>
+
+    <h5 class="mb-3 fw-bold">Quick Management</h5>
+    <div class="row g-3">
+        <div class="col-md-4 col-sm-6 animate__animated animate__fadeInUp">
+            <div class="pm-card p-3 d-flex align-items-center">
+                <i class="fas fa-user-plus fa-2x text-primary me-3"></i>
+                <div>
+                    <h6 class="mb-0">New Admission</h6>
+                    <small>Direct Enrollment</small>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 col-sm-6 animate__animated animate__fadeInUp" style="animation-delay: 0.1s;">
+            <div class="pm-card p-3 d-flex align-items-center border-start border-4 border-success">
+                <i class="fas fa-hand-holding-usd fa-2x text-success me-3"></i>
+                <div>
+                    <h6 class="mb-0">Pay Fees</h6>
+                    <small>Quick Receipt</small>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 col-sm-6 animate__animated animate__fadeInUp" style="animation-delay: 0.2s;">
+            <div class="pm-card p-3 d-flex align-items-center border-start border-4 border-info">
+                <i class="fas fa-calendar-alt fa-2x text-info me-3"></i>
+                <div>
+                    <h6 class="mb-0">Mark Attendance</h6>
+                    <small>Batch Wise</small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="mt-4 animate__animated animate__fadeInUp" style="animation-delay: 0.4s;">
+        <div class="pm-card p-4">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h5 class="fw-bold mb-0">Student Attendance Status</h5>
+                <button class="btn btn-sm btn-outline-primary">View All</button>
+            </div>
+            <div class="table-responsive">
+                <table class="table align-middle custom-table">
+                    <thead class="bg-light">
+                        <tr>
+                            <th>Student</th>
+                            <th>Roll No</th>
+                            <th>Batch</th>
+                            <th>Time</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>
+                                <div class="d-flex align-items-center">
+                                    <div class="bg-soft-primary rounded-circle p-2 me-2"><b>SK</b></div>
+                                    <span>Sameer Khan</span>
+                                </div>
+                            </td>
+                            <td>#2024-01</td>
+                            <td>Morning-A</td>
+                            <td>09:15 AM</td>
+                            <td><span class="badge bg-success">Present</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
